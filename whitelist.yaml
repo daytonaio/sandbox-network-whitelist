@@ -338,6 +338,25 @@ grafana_cloud_otlp:
   - otlp-gateway-prod-me-central-2.azure-uaenorth-0.grafana.net
   - otlp-gateway-prod-us-east-4.aws-us-east-1-1.grafana.net
 
+# Datadog LLM Observability intake, exact hosts per Datadog site (US1, US3, US5, EU1, AP1, AP2, UK1).
+# llmobs-intake.<site> is used by the Python and TypeScript SDKs; the TypeScript SDK also sends
+# to public-trace-http-intake.logs.<site>, which does not resolve for US3 and US5.
+# Deliberately NOT *.datadoghq.com / *.datadoghq.eu: api.<site> can trigger Synthetics tests and
+# Workflow Automation HTTP actions that fetch arbitrary URLs, so it would be an open relay.
+datadog_llm_observability:
+  - llmobs-intake.datadoghq.com
+  - public-trace-http-intake.logs.datadoghq.com
+  - llmobs-intake.us3.datadoghq.com
+  - llmobs-intake.us5.datadoghq.com
+  - llmobs-intake.datadoghq.eu
+  - public-trace-http-intake.logs.datadoghq.eu
+  - llmobs-intake.ap1.datadoghq.com
+  - public-trace-http-intake.logs.ap1.datadoghq.com
+  - llmobs-intake.ap2.datadoghq.com
+  - public-trace-http-intake.logs.ap2.datadoghq.com
+  - llmobs-intake.uk1.datadoghq.com
+  - public-trace-http-intake.logs.uk1.datadoghq.com
+
 # Inngest (Background Jobs)
 inngest:
   - inngest.com
