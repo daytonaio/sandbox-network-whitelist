@@ -338,6 +338,45 @@ grafana_cloud_otlp:
   - otlp-gateway-prod-me-central-2.azure-uaenorth-0.grafana.net
   - otlp-gateway-prod-us-east-4.aws-us-east-1-1.grafana.net
 
+# Datadog LLM Observability, exact hosts per Datadog site (US1, US3, US5, EU1, AP1, AP2, UK1):
+#   llmobs-intake.<site>  LLM Observability intake (Python and TypeScript SDKs)
+#   trace intake          agentless span intake; public-trace-http-intake.logs.<site> on US1/EU1,
+#                         browser-intake-* hosts on the other sites (see dd-trace-js/dd-trace-py INTAKE_URLS)
+#   otlp.<site>           OTLP intake
+# Deliberately NOT *.datadoghq.com / *.datadoghq.eu: api.<site> can trigger Synthetics tests and
+# Workflow Automation HTTP actions that fetch arbitrary URLs, so it would be an open relay.
+datadog_llm_observability:
+  # US1
+  - llmobs-intake.datadoghq.com
+  - public-trace-http-intake.logs.datadoghq.com
+  - otlp.datadoghq.com
+  # US3
+  - llmobs-intake.us3.datadoghq.com
+  - trace.browser-intake-us3-datadoghq.com
+  - otlp.us3.datadoghq.com
+  # US5
+  - llmobs-intake.us5.datadoghq.com
+  - trace.browser-intake-us5-datadoghq.com
+  - otlp.us5.datadoghq.com
+  # EU1
+  - llmobs-intake.datadoghq.eu
+  - public-trace-http-intake.logs.datadoghq.eu
+  - otlp.datadoghq.eu
+  # AP1
+  - llmobs-intake.ap1.datadoghq.com
+  - browser-intake-ap1-datadoghq.com
+  - otlp.ap1.datadoghq.com
+  # AP2
+  - llmobs-intake.ap2.datadoghq.com
+  - browser-intake-ap2-datadoghq.com
+  - otlp.ap2.datadoghq.com
+  # UK1
+  - llmobs-intake.uk1.datadoghq.com
+  - browser-intake-uk1-datadoghq.com
+  - otlp.uk1.datadoghq.com
+  # Optional: add trace.agent.<site> for all 7 sites if supporting Datadog Agent,
+  # OTel Collector datadogexporter, or dd-trace-py v4.17+ agentless trace stats.
+
 # Inngest (Background Jobs)
 inngest:
   - inngest.com
