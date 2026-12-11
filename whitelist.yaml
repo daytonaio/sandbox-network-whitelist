@@ -562,6 +562,11 @@ browserbase:
   - connect.euc1.browserbase.com
   - connect.apse1.browserbase.com
 
+# Anchor Browser (cloud browser infrastructure for AI agents — REST API, CDP connect)
+anchorbrowser:
+  - anchorbrowser.io
+  - "*.anchorbrowser.io" # api.anchorbrowser.io, connect.anchorbrowser.io
+
 # Terminal-Bench 2.1 (scientific / ML downloads + bioinformatics APIs)
 # Needed by harbor terminal-bench/terminal-bench-2-1 tasks:
 #   pytorch-model-cli / pytorch-model-recovery → download.pytorch.org
