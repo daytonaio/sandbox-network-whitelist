@@ -567,6 +567,14 @@ anchorbrowser:
   - anchorbrowser.io
   - "*.anchorbrowser.io" # api.anchorbrowser.io, connect.anchorbrowser.io
 
+# TinyFish (web search, page fetch, web agent, and TinyBrowser remote CDP sessions)
+tinyfish:
+  - api.search.tinyfish.ai
+  - api.fetch.tinyfish.ai
+  - agent.tinyfish.ai
+  - api.browser.tinyfish.ai
+  - "*.tetra-data.production.tinyfish.io"
+
 # Terminal-Bench 2.1 (scientific / ML downloads + bioinformatics APIs)
 # Needed by harbor terminal-bench/terminal-bench-2-1 tasks:
 #   pytorch-model-cli / pytorch-model-recovery → download.pytorch.org
