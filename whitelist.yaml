@@ -141,6 +141,7 @@ ai_services:
   - api.groq.com
   - api.expo.dev
   - openrouter.ai
+  - api.trustedrouter.com
   - chat.qwen.ai
   - dashscope.aliyuncs.com
   - dashscope-intl.aliyuncs.com
