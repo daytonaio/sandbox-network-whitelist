@@ -681,3 +681,7 @@ archil:
 omnara:
   - omnara.com
   - "*.omnara.com"
+
+# CodeConnect (open-source; its daemon in a Daytona sandbox sends notification requests to its push relay)
+codeconnect:
+  - codeconnect-push-relay.onrender.com
