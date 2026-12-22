@@ -199,6 +199,7 @@ docker_registries:
 # Other Container Registries
 other_registries:
   - mcr.microsoft.com
+  - "*.data.mcr.microsoft.com"
   - registry.k8s.io
   - gcr.io
   - "*.gcr.io"
