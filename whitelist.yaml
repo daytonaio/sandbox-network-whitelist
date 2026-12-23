@@ -452,6 +452,20 @@ clickup:
 atlassian:
   - acli.atlassian.com
 
+
+# Baseten (Inference API + model endpoints)
+baseten:
+  - baseten.co
+  - "*.baseten.co"
+  - api.baseten.co
+  - "*.api.baseten.co"
+
+# Modal (platform API + exact app hosts; *.modal.run is shared multi-tenant so list exact hosts)
+modal:
+  - modal.com
+  - "*.modal.com"
+  - clifford--factuio-grid-watch-v2.us-east.modal.run
+
 # Railway (Deployments)
 railway:
   - railway.app
