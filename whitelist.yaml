@@ -129,6 +129,7 @@ ai_services:
   - aistudio.google.com
   - api.perplexity.ai
   - api.deepseek.com
+  - api.cerebras.ai
   - api.groq.com
   - api.expo.dev
   - openrouter.ai
@@ -161,8 +162,6 @@ ai_services:
   - trynia.ai
   - "*.trynia.ai"
   - api.x.ai
-  - copass.id
-  - "*.copass.id"
   - zenmux.ai
   - aihubmix.com
   - api.aihubmix.com
@@ -191,7 +190,6 @@ other_registries:
   - gcr.io
   - "*.gcr.io"
   - "*.pkg.dev"
-  - registry.cloud.google.com
   - quay.io
   - "*.ecr.aws"
 
@@ -270,9 +268,92 @@ messaging_services:
 llm_observability:
   - "*.langfuse.com"
   - api.smith.langchain.com
+  - eu.api.smith.langchain.com # LangSmith EU region
   - app.arize.com
   - otlp.arize.com
   - app.phoenix.arize.com
+
+# Grafana Cloud OTLP gateway, one exact host per region.
+# Older regions use a flat host (otlp-gateway-<region-slug>.grafana.net); regions created on or after
+# 2026-01-15 use a nested host (otlp-gateway-<region-slug>.<csp>-<csp-region>-<n>.grafana.net).
+# Deliberately NOT *.grafana.net: user Grafana stacks live at <stack>.grafana.net and
+# the data source proxy can forward requests to arbitrary URLs, so it would be an open relay.
+grafana_cloud_otlp:
+  - otlp-gateway-prod-ap-northeast-0.grafana.net
+  - otlp-gateway-prod-ap-south-0.grafana.net
+  - otlp-gateway-prod-ap-south-1.grafana.net
+  - otlp-gateway-prod-ap-southeast-0.grafana.net
+  - otlp-gateway-prod-ap-southeast-1.grafana.net
+  - otlp-gateway-prod-ap-southeast-2.grafana.net
+  - otlp-gateway-prod-au-southeast-0.grafana.net
+  - otlp-gateway-prod-au-southeast-1.grafana.net
+  - otlp-gateway-prod-ca-east-0.grafana.net
+  - otlp-gateway-prod-eu-central-0.grafana.net
+  - otlp-gateway-prod-eu-north-0.grafana.net
+  - otlp-gateway-prod-eu-west-0.grafana.net
+  - otlp-gateway-prod-eu-west-2.grafana.net
+  - otlp-gateway-prod-eu-west-3.grafana.net
+  - otlp-gateway-prod-eu-west-4.grafana.net
+  - otlp-gateway-prod-eu-west-6.grafana.net
+  - otlp-gateway-prod-gb-south-0.grafana.net
+  - otlp-gateway-prod-gb-south-1.grafana.net
+  - otlp-gateway-prod-me-central-0.grafana.net
+  - otlp-gateway-prod-me-central-1.grafana.net
+  - otlp-gateway-prod-sa-east-0.grafana.net
+  - otlp-gateway-prod-sa-east-1.grafana.net
+  - otlp-gateway-prod-us-central-0.grafana.net
+  - otlp-gateway-prod-us-east-0.grafana.net
+  - otlp-gateway-prod-us-east-1.grafana.net
+  - otlp-gateway-prod-us-east-2.grafana.net
+  - otlp-gateway-prod-us-east-3.grafana.net
+  - otlp-gateway-prod-us-east-6.grafana.net
+  - otlp-gateway-prod-us-west-0.grafana.net
+  - otlp-gateway-us-central2.grafana.net
+  - otlp-gateway-prod-ap-northeast-1.aws-ap-northeast-2-0.grafana.net
+  - otlp-gateway-prod-ap-southeast-3.azure-malaysiawest-0.grafana.net
+  - otlp-gateway-prod-eu-west-7.aws-eu-central-1-1.grafana.net
+  - otlp-gateway-prod-eu-west-8.aws-eu-west-3-0.grafana.net
+  - otlp-gateway-prod-me-central-2.azure-uaenorth-0.grafana.net
+  - otlp-gateway-prod-us-east-4.aws-us-east-1-1.grafana.net
+
+# Datadog LLM Observability, exact hosts per Datadog site (US1, US3, US5, EU1, AP1, AP2, UK1):
+#   llmobs-intake.<site>  LLM Observability intake (Python and TypeScript SDKs)
+#   trace intake          agentless span intake; public-trace-http-intake.logs.<site> on US1/EU1,
+#                         browser-intake-* hosts on the other sites (see dd-trace-js/dd-trace-py INTAKE_URLS)
+#   otlp.<site>           OTLP intake
+# Deliberately NOT *.datadoghq.com / *.datadoghq.eu: api.<site> can trigger Synthetics tests and
+# Workflow Automation HTTP actions that fetch arbitrary URLs, so it would be an open relay.
+datadog_llm_observability:
+  # US1
+  - llmobs-intake.datadoghq.com
+  - public-trace-http-intake.logs.datadoghq.com
+  - otlp.datadoghq.com
+  # US3
+  - llmobs-intake.us3.datadoghq.com
+  - trace.browser-intake-us3-datadoghq.com
+  - otlp.us3.datadoghq.com
+  # US5
+  - llmobs-intake.us5.datadoghq.com
+  - trace.browser-intake-us5-datadoghq.com
+  - otlp.us5.datadoghq.com
+  # EU1
+  - llmobs-intake.datadoghq.eu
+  - public-trace-http-intake.logs.datadoghq.eu
+  - otlp.datadoghq.eu
+  # AP1
+  - llmobs-intake.ap1.datadoghq.com
+  - browser-intake-ap1-datadoghq.com
+  - otlp.ap1.datadoghq.com
+  # AP2
+  - llmobs-intake.ap2.datadoghq.com
+  - browser-intake-ap2-datadoghq.com
+  - otlp.ap2.datadoghq.com
+  # UK1
+  - llmobs-intake.uk1.datadoghq.com
+  - browser-intake-uk1-datadoghq.com
+  - otlp.uk1.datadoghq.com
+  # Optional: add trace.agent.<site> for all 7 sites if supporting Datadog Agent,
+  # OTel Collector datadogexporter, or dd-trace-py v4.17+ agentless trace stats.
 
 # Inngest (Background Jobs)
 inngest:
@@ -292,7 +373,6 @@ clerk:
 vercel:
   - vercel.com
   - "*.vercel.com"
-  - "*.vercel.app"
 
 # PostHog (Analytics)
 posthog:
@@ -315,7 +395,6 @@ linear:
 figma:
   - figma.com
   - "*.figma.com"
-  - "*.figmafiles.com"
 
 # WorkOS (Authentication + AuthKit)
 workos:
@@ -450,6 +529,19 @@ browserbase:
   - browserbase.com
   - "*.browserbase.com"
 
+# Anchor Browser (cloud browser infrastructure for AI agents — REST API, CDP connect)
+anchorbrowser:
+  - anchorbrowser.io
+  - "*.anchorbrowser.io" # api.anchorbrowser.io, connect.anchorbrowser.io
+
+# TinyFish (web search, page fetch, web agent, and TinyBrowser remote CDP sessions)
+tinyfish:
+  - api.search.tinyfish.ai
+  - api.fetch.tinyfish.ai
+  - agent.tinyfish.ai
+  - api.browser.tinyfish.ai
+  - "*.tetra-data.production.tinyfish.io"
+
 # Terminal-Bench 2.1 (scientific / ML downloads + bioinformatics APIs)
 # Needed by harbor terminal-bench/terminal-bench-2-1 tasks:
 #   pytorch-model-cli / pytorch-model-recovery → download.pytorch.org
@@ -479,6 +571,11 @@ you:
   - "*.you.com"
   - ydc-index.io
   - "*.ydc-index.io"
+
+exa:
+  - exa.ai
+  - "*.exa.ai"
+
 # Mountpoint for Amazon S3 (installer .deb + virtual-hosted bucket endpoints)
 # s3.amazonaws.com hosts the mount-s3.deb used by the S3, R2, Tigris, and
 # Supabase mount guides (runtime install AND snapshot builds).
@@ -501,6 +598,31 @@ microsoft_packages:
 tigris:
   - t3.storage.dev
   - "*.t3.storage.dev"
+
+# Nebius Object Storage (S3-compatible, path-style + virtual-hosted bucket endpoints)
+# Deliberately NOT *.nebius.cloud: Nebius Tunnels expose arbitrary user services at
+# <name>-<id>.tunnel.applications.<region>.nebius.cloud, which would be an open relay.
+nebius_object_storage:
+  - storage.eu-north1.nebius.cloud
+  - "*.storage.eu-north1.nebius.cloud"
+  - storage.eu-north2.nebius.cloud
+  - "*.storage.eu-north2.nebius.cloud"
+  - storage.eu-south1.nebius.cloud
+  - "*.storage.eu-south1.nebius.cloud"
+  - storage.eu-west1.nebius.cloud
+  - "*.storage.eu-west1.nebius.cloud"
+  - storage.eu-west2.nebius.cloud
+  - "*.storage.eu-west2.nebius.cloud"
+  - storage.me-west1.nebius.cloud
+  - "*.storage.me-west1.nebius.cloud"
+  - storage.us-central1.nebius.cloud
+  - "*.storage.us-central1.nebius.cloud"
+  - storage.us-north1.nebius.cloud
+  - "*.storage.us-north1.nebius.cloud"
+  - storage.uk-south1.nebius.cloud
+  - "*.storage.uk-south1.nebius.cloud"
+  - storage.uk-south2.nebius.cloud
+  - "*.storage.uk-south2.nebius.cloud"
 
 # Archil (installer at archil.com/install + regional service endpoints)
 archil:
