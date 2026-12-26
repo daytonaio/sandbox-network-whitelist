@@ -681,3 +681,8 @@ archil:
 omnara:
   - omnara.com
   - "*.omnara.com"
+
+# Capy (cloud coding agents — org dock sandboxes connect out to the tunnel and the git proxy)
+capy:
+  - device-tunnel-production.cloud.capy.ai
+  - git.capy.ai
