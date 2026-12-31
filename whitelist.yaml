@@ -515,6 +515,12 @@ drive9:
 tidbcloud:
   - "*.tidbcloud.com"
 
+# AgentWS (versioned filesystem for AI agents; the r2.dev host serves the installer and releases)
+agentws:
+  - agentws.dev
+  - "*.agentws.dev" # api.agentws.dev
+  - pub-daada4204f41410997f1d811c1528e61.r2.dev
+
 # Logo Dev (API for Company Logos)
 logodev:
   - img.logo.dev
